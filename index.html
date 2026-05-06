@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nonprofit Digital Strategy Guide — Planning, Tools & Real-World Lessons</title>
+<meta name="description" content="A practical guide to digital strategy for nonprofit organizations. Covers donor management, website overhauls, CRM selection, and tech partnerships that actually work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --clr-bg: #FAF8F5;
+    --clr-surface: #FFFFFF;
+    --clr-text: #1A1A1A;
+    --clr-text-muted: #5C5C5C;
+    --clr-accent: #2D6A4F;
+    --clr-accent-light: #D8F3DC;
+    --clr-accent-dark: #1B4332;
+    --clr-border: #E0DDD8;
+    --clr-highlight: #F4A261;
+    --clr-code-bg: #F0EDE8;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --max-w: 780px;
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 3.5rem;
+    --space-xl: 6rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.72;
+    color: var(--clr-text);
+    background: var(--clr-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- NAV ---- */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--clr-border);
+    padding: 0.85rem 2rem;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--clr-accent-dark);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--clr-text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--clr-accent); }
+
+  /* ---- HERO ---- */
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-xl) 2rem var(--space-lg);
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 3rem;
+    align-items: end;
+  }
+  .hero-text h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    line-height: 1.18;
+    color: var(--clr-accent-dark);
+    margin-bottom: var(--space-sm);
+  }
+  .hero-text h1 span { color: var(--clr-highlight); }
+  .hero-text .lead {
+    font-size: 1.15rem;
+    color: var(--clr-text-muted);
+    max-width: 540px;
+    line-height: 1.7;
+  }
+  .hero-aside {
+    background: var(--clr-accent-dark);
+    color: #fff;
+    border-radius: 14px;
+    padding: 1.8rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .hero-aside .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .stat-item strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--clr-highlight);
+  }
+  .stat-item span { font-size: 0.82rem; opacity: 0.85; }
+
+  /* ---- ARTICLE BODY ---- */
+  .article-wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: var(--space-lg) 2rem var(--space-xl);
+  }
+
+  .article-wrap h2 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--clr-accent-dark);
+    margin: var(--space-lg) 0 var(--space-sm);
+    position: relative;
+    padding-left: 1.2rem;
+  }
+  .article-wrap h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.25em;
+    width: 4px;
+    height: 1.1em;
+    background: var(--clr-highlight);
+    border-radius: 2px;
+  }
+  .article-wrap h3 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin: var(--space-md) 0 var(--space-xs);
+    color: var(--clr-text);
+  }
+
+  .article-wrap p {
+    margin-bottom: 1.15rem;
+    color: var(--clr-text);
+  }
+  .article-wrap a {
+    color: var(--clr-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+  }
+  .article-wrap a:hover { color: var(--clr-accent-dark); }
+
+  /* Callout */
+  .callout {
+    background: var(--clr-accent-light);
+    border-left: 4px solid var(--clr-accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1.3rem 1.5rem;
+    margin: var(--space-md) 0;
+    font-size: 0.97rem;
+  }
+  .callout strong { color: var(--clr-accent-dark); }
+
+  /* Checklist */
+  .checklist {
+    list-style: none;
+    margin: var(--space-sm) 0 var(--space-md);
+    padding: 0;
+  }
+  .checklist li {
+    padding: 0.5rem 0 0.5rem 2rem;
+    position: relative;
+    font-size: 0.98rem;
+  }
+  .checklist li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--clr-accent);
+    font-size: 1rem;
+  }
+
+  /* Comparison cards */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin: var(--space-md) 0;
+  }
+  .compare-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: 10px;
+    padding: 1.4rem;
+  }
+  .compare-card h4 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--clr-accent);
+    margin-bottom: 0.6rem;
+  }
+  .compare-card p { font-size: 0.93rem; margin-bottom: 0; color: var(--clr-text-muted); }
+
+  /* Section divider */
+  .section-divider {
+    border: none;
+    height: 1px;
+    background: var(--clr-border);
+    margin: var(--space-lg) 0;
+  }
+
+  /* Author bar */
+  .author-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--clr-border);
+    border-bottom: 1px solid var(--clr-border);
+    margin-bottom: var(--space-lg);
+  }
+  .author-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--clr-accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--clr-accent-dark);
+  }
+  .author-meta { font-size: 0.88rem; }
+  .author-meta .name { font-weight: 600; color: var(--clr-text); }
+  .author-meta .date { color: var(--clr-text-muted); }
+
+  /* CTA strip */
+  .cta-strip {
+    background: var(--clr-accent-dark);
+    color: #fff;
+    text-align: center;
+    padding: var(--space-lg) 2rem;
+  }
+  .cta-strip h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+    color: #fff;
+    padding-left: 0;
+  }
+  .cta-strip h2::before { display: none; }
+  .cta-strip p { color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 1.4rem; font-size: 1rem; }
+  .cta-btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: var(--clr-highlight);
+    color: var(--clr-accent-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: var(--space-md) 2rem;
+    font-size: 0.82rem;
+    color: var(--clr-text-muted);
+    border-top: 1px solid var(--clr-border);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding-top: var(--space-lg); }
+    .hero-aside { order: -1; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">nonprofit / digital</a>
+    <ul class="nav-links">
+      <li><a href="#strategy">Strategy</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#pitfalls">Pitfalls</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <h1>Going Digital Without <span>Losing Your Mission</span></h1>
+    <p class="lead">A no-fluff guide for nonprofits rethinking their tech stack — from donor CRMs and grant tracking to website rebuilds and picking the right dev partner.</p>
+  </div>
+  <div class="hero-aside">
+    <div>Key data points from the 2025 Nonprofit Tech Survey:</div>
+    <div class="stat-grid">
+      <div class="stat-item">
+        <strong>67%</strong>
+        <span>of nonprofits run on outdated CMS platforms</span>
+      </div>
+      <div class="stat-item">
+        <strong>41%</strong>
+        <span>lost donors due to poor online giving UX</span>
+      </div>
+      <div class="stat-item">
+        <strong>3.2×</strong>
+        <span>higher retention with personalized outreach</span>
+      </div>
+      <div class="stat-item">
+        <strong>$18K</strong>
+        <span>average annual spend on tools that overlap</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrap">
+
+  <div class="author-bar">
+    <div class="author-avatar">ML</div>
+    <div class="author-meta">
+      <div class="name">Morgan Lacey</div>
+      <div class="date">Updated May 2026 · 12 min read</div>
+    </div>
+  </div>
+
+  <p>Most nonprofits I've worked with don't have a "technology problem." They have a patchwork of half-finished solutions — a WordPress site from 2018, a Mailchimp account nobody fully understands, maybe a Salesforce instance that's been customized so heavily it breaks every quarter. The tools aren't bad individually. But they weren't chosen together, and they don't talk to each other.</p>
+
+  <p>That disconnect costs real money. A mid-size foundation in New England told me last year they spent roughly 15 hours a week on manual data entry — moving donor records between their website, their CRM and their finance system. Fifteen hours. That's almost half a full-time salary going toward copy-paste.</p>
+
+  <p>So when people say "digital transformation" for nonprofits, I think the better phrase is probably "digital cleanup." You don't need to transform. You need to connect what you already have — or replace the pieces that can't be connected.</p>
+
+  <h2 id="strategy">Where to Start (It's Not the Website)</h2>
+
+  <p>Everyone wants to start with a website redesign. It's visible, it feels productive and the board can see results fast. But in my experience, the website should come third or fourth on your list.</p>
+
+  <p>Here's why. Your website is the front end of your operation. If the back end is a mess — if your donor database doesn't sync with your email platform, if grant reporting is still done in spreadsheets, if volunteer signups go to an inbox nobody checks — then a shiny new site is just wallpaper over cracked drywall.</p>
+
+  <p>Start with the data layer. Specifically:</p>
+
+  <ul class="checklist">
+    <li>Map every system that touches donor or beneficiary data. Write them down — all of them, including the Google Sheet that "only Sarah uses."</li>
+    <li>Identify which systems share data automatically and which require someone to export a CSV and re-import it somewhere else.</li>
+    <li>Figure out your single source of truth for contacts. If you don't have one, that's your first project.</li>
+  </ul>
+
+  <p>A staff member at a literacy nonprofit once told me they had the same donor listed in four different tools, with four different email addresses. Two were outdated. That person had actually given $12,000 over three years — but because the records were fragmented, no one realized they were the same person until an audit.</p>
+
+  <h2 id="tools">Picking the Right Tools (Without Overspending)</h2>
+
+  <p>There's no shortage of tech vendors pitching to nonprofits. And honestly, a lot of them are good. Salesforce NPSP, Bloomerang, Little Green Light, NeonCRM — each has strengths depending on your size and workflow. The problem usually isn't the tool itself. It's buying one before understanding what you need it to do.</p>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>Off-the-shelf CRM</h4>
+      <p>Works well for orgs under ~5,000 contacts with standard workflows. Quick setup, lower cost. But you'll hit walls if your reporting needs are unusual or if you need custom integrations with legacy tools.</p>
+    </div>
+    <div class="compare-card">
+      <h4>Custom-built system</h4>
+      <p>Higher upfront investment. Makes sense when your workflows are genuinely unique — grant tracking with multi-stage approvals, beneficiary case management, complex membership tiers. Requires a dev partner who understands nonprofit operations, not just code.</p>
+    </div>
+  </div>
+
+  <p>For the off-the-shelf route, budget $5K–$15K annually for a mid-tier CRM, and add another $3K–$8K for someone to configure it properly. The biggest mistake I see is buying Salesforce because it's free for nonprofits (up to 10 licenses) and then realizing nobody on staff can administer it. Free doesn't mean zero cost — it just shifts the cost from licensing to labor.</p>
+
+  <h3>When custom development makes sense</h3>
+
+  <p>Custom doesn't always mean expensive. Sometimes it means building a specific module — a grant tracking dashboard, say, or a donor portal tied to your existing CMS — rather than replacing everything. The key is finding a team that's worked in the nonprofit space before and understands the constraints: limited budgets, small IT teams (or no IT team), accessibility requirements, and the need for systems that non-technical staff can actually manage day-to-day.</p>
+
+  <p>If you go the custom route, look for a <a href="https://bitsorchestra.com/industries/nonprofit">nonprofit development company</a> with case studies in your specific area — donor management, membership platforms, grant workflows, or public-facing content sites that need to meet WCAG accessibility standards. The difference between a generic software shop and one that's built for nonprofits before shows up fast, usually in the first discovery call when they either ask about your reporting requirements or they don't.</p>
+
+  <div class="callout">
+    <strong>Quick gut check before signing a contract:</strong> Ask the vendor to walk you through a project they did for a nonprofit with a similar budget and team size. If they can't name one, that's a signal. Not a dealbreaker — but a signal you'll be their learning curve.
+  </div>
+
+  <h2 id="pitfalls">The Three Mistakes That Keep Repeating</h2>
+
+  <p>I've watched a lot of nonprofit tech projects go sideways. The reasons are almost always the same. They aren't technical — they're organizational.</p>
+
+  <h3>1. No internal champion</h3>
+  <p>Somebody on staff needs to own the project. Not manage the vendor — own the outcome. That means having the authority to make decisions about data structure, user workflows and what gets cut when the budget gets tight. Without that person, every question bounces to a committee, and the project timeline doubles.</p>
+
+  <h3>2. Migrating bad data into a new system</h3>
+  <p>This one is painful but common. You invest in a new CRM or website, and the first thing you do is import 40,000 contact records — including duplicates, inactive emails, and people who haven't engaged in six years. The new system inherits every problem from the old one. Budget time and money for a data cleanup <em>before</em> migration. It's boring work. It matters more than the migration itself.</p>
+
+  <h3>3. Building for today's workflows only</h3>
+  <p>Nonprofits change. Programs expand, funding shifts, staff turns over. Whatever system you build needs enough flexibility that a new program coordinator can add a form field or create a report without calling a developer. If every small change requires a support ticket and a 2-week turnaround, you've just traded one kind of rigidity for another.</p>
+
+  <hr class="section-divider">
+
+  <h2 id="checklist">A Practical Checklist Before You Begin</h2>
+
+  <p>I'm not going to pretend this is exhaustive. But if you're a nonprofit executive director or operations lead thinking about a technology overhaul, run through these before committing budget:</p>
+
+  <ul class="checklist">
+    <li>Can you describe your donor journey from first touch to recurring gift in under 2 minutes? If not, map it before buying anything.</li>
+    <li>Do you know how many tools your team uses weekly that contain contact data? The answer is usually higher than you think.</li>
+    <li>Is your current website accessible? Run it through WAVE or axe — you might be surprised by the results.</li>
+    <li>Have you asked frontline staff what slows them down? Not managers — the people who actually enter data and send emails every day.</li>
+    <li>Do you have a realistic timeline? Most nonprofit tech projects take 3–6 months, not 3–6 weeks. Rushing leads to shortcuts that cost more later.</li>
+    <li>Is your board aligned on spending? A tech project that gets defunded halfway through is worse than no project at all.</li>
+  </ul>
+
+  <p>None of this is glamorous. There are no AI buzzwords in this checklist and nobody's going to put it on a conference slide. But the nonprofits that get this foundational work right — the data mapping, the staff input, the honest assessment of what's broken — are the ones whose technology actually serves the mission instead of competing with it.</p>
+
+  <p>And that, honestly, is the whole point.</p>
+
+</main>
+
+<section class="cta-strip">
+  <h2>Get the Full Toolkit</h2>
+  <p>We're compiling vendor comparison sheets, RFP templates, and data audit frameworks — free for nonprofit teams.</p>
+  <a href="#" class="cta-btn">Join the Waitlist</a>
+</section>
+
+<footer>
+  <p>&copy; 2026 Nonprofit Digital Strategy Guide. Independent resource — not affiliated with any vendor.</p>
+</footer>
+
+</body>
+</html>
